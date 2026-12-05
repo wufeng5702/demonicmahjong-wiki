@@ -38,6 +38,7 @@ from extract_bundle import extract_bundle
 from extract_shared import extract_shared_assets
 from merge import merge_shared, offering_category
 from extract_events import extract_events, set_data_names
+from extract_config import extract_config_data
 
 DUMP_CS = Path(os.environ.get("DUMP_CS",
     Path(__file__).resolve().parent.parent / "dump_output" / "dump.cs"
@@ -220,6 +221,12 @@ def main():
     for cat in data:
         if isinstance(data[cat], list):
             data[cat].sort(key=lambda e: (e["id"], e.get("level", 0)))
+
+    # 规则/数值配置 (天赋含封禁额度、全局配置、难度、关卡奖励、地图池、推荐封禁、黑名单)
+    # 放在排序之后写入, 避免新 section 的条目结构影响现有分类排序
+    config_sections = extract_config_data(i2)
+    data.update(config_sections)
+    print(f"  config sections: {', '.join(config_sections)}")
 
     print(f"\ntotal unresolved keys: {total_missing}")
 
