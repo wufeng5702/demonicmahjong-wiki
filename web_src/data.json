@@ -1,5 +1,5 @@
 {
- "_comment": "本文件由 build_web.py 于 2026-12-05 15:35:55 自动生成, 请勿手动修改",
+ "_comment": "本文件由 build_web.py 于 2026-12-07 09:16:31 自动生成, 请勿手动修改",
  "meta": {
   "game": "我在地府打麻将",
   "build": "build_web.py"
@@ -40182,6 +40182,52 @@
      7,
      8,
      9
+    ]
+   }
+  },
+  "rarityWeights": {
+   "offering": {
+    "name": "JiPinBasicsRarityWeight",
+    "displayName": "基础权重_祭品",
+    "weights": [
+     100,
+     50
+    ],
+    "rarityIds": [
+     1,
+     2
+    ]
+   },
+   "lingYong": {
+    "name": "LingYongBasicsRarityWeight",
+    "displayName": "基础权重_灵俑",
+    "weights": [
+     100,
+     50,
+     25,
+     10
+    ],
+    "rarityIds": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "relic": {
+    "name": "YiWuBasicsRarityWeight",
+    "displayName": "基础权重_遗物",
+    "weights": [
+     80,
+     60,
+     40,
+     10
+    ],
+    "rarityIds": [
+     1,
+     2,
+     3,
+     4
     ]
    }
   },

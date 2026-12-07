@@ -40,7 +40,7 @@ class TestConfigTables(unittest.TestCase):
         self.assertEqual(
             set(self.result),
             {"talents", "banQuota", "gameConfig", "difficulties", "battleRewards",
-             "mapPools", "recommendedBans", "itemPools"},
+             "rarityWeights", "mapPools", "recommendedBans", "itemPools"},
         )
 
     def test_talents_and_ban_quota(self):
@@ -70,6 +70,14 @@ class TestConfigTables(unittest.TestCase):
         rewards = self.result["battleRewards"]
         self.assertEqual([e["levelId"] for e in rewards], list(range(1, 13)))
         self.assertEqual(rewards[0]["coins"], 50)
+
+    def test_rarity_weights(self):
+        weights = self.result["rarityWeights"]
+        self.assertEqual(set(weights), {"lingYong", "relic", "offering"})
+        self.assertEqual(weights["lingYong"]["weights"], [100, 50, 25, 10])
+        self.assertEqual(weights["relic"]["weights"], [80, 60, 40, 10])
+        self.assertEqual(weights["offering"]["weights"], [100, 50])
+        self.assertEqual(weights["offering"]["rarityIds"], [1, 2])
 
     def test_map_pools_and_recommendations(self):
         pools = self.result["mapPools"]
