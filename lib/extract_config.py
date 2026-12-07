@@ -30,6 +30,13 @@ TARGETS = {
     "OfferingLockedList", "RelicBlackList", "RelicNeedUnLockedList",
     "XiaoChouPaiBeginnerList", "XiaoChouPaiBlackList", "XiaoChouPaiNeedUnLockedList",
     "XiaoChouPaiPayload",  # 难度档位引用的封禁灵俑
+    "RarityWeightSo",      # 稀有度基础权重 (battleRewards.*Weight 的加数基准)
+}
+
+RARITY_WEIGHT_KEYS = {
+    "LingYongBasicsRarityWeight": "lingYong",
+    "YiWuBasicsRarityWeight": "relic",
+    "JiPinBasicsRarityWeight": "offering",
 }
 
 POOL_KEYS = {
@@ -210,6 +217,19 @@ def _parse_battle_rewards(raw):
     return out
 
 
+def _parse_rarity_weight(raw):
+    r = RawReader(raw)
+    name = _header(r)
+    out = {
+        "name": name,
+        "displayName": r.string(),
+        "weights": _i32_array(r),
+    }
+    _check_end(r, raw, name)
+    out["rarityIds"] = list(range(1, len(out["weights"]) + 1))
+    return out
+
+
 def _parse_map_pool(raw):
     r = RawReader(raw)
     _header(r)
@@ -337,6 +357,12 @@ def extract_config_data(i2, paths=None):
                 "quotaByLevel": [lv["param"] for lv in e["levels"]],
             }
     result["banQuota"] = ban_quota
+
+    # 稀有度基础权重: battleRewards.*Weight 是在这些权重上做加减
+    rarity_weights = {}
+    for e in _parse_one(by_class, "RarityWeightSo", _parse_rarity_weight):
+        rarity_weights[RARITY_WEIGHT_KEYS.get(e["name"], e["name"])] = e
+    result["rarityWeights"] = rarity_weights
 
     # 全局配置 / 难度 / 关卡奖励 / 地图池 / 推荐封禁 / 黑名单
     game = _parse_one(by_class, "GameConfig", _parse_game_config)
