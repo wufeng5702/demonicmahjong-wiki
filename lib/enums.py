@@ -14,7 +14,7 @@ TAG_CN = {
     "SanYuan": "三元", "Hun": "魂力", "Number": "数牌", "BaoPai": "宝牌",
     "ExtraPai": "额外牌", "PaiBaseScore": "牌基础分",
     "BossPassiveSkill": "BOSS被动", "BossActiveSkill": "BOSS主动",
-    "BossLingYong": "BOSS灵佣", "LingYong": "灵佣",
+    "BossLingYong": "BOSS灵俑", "LingYong": "灵俑",
     "KeJiFenDeLingYong": "可计分", "Offering": "祭品",
     "PaiLing": "牌灵", "NianLing": "念灵", "Minion": "小妖", "Doll": "娃娃",
     "FigureGui": "鬼俑", "FigureRen": "人俑",
@@ -33,7 +33,7 @@ TAG_CN = {
     # 遗物标签 (RelicDisplay.tags)
     "BaseScore": "底分", "Fan": "番数",
     "DrawTotal": "摸牌总量", "SwapCount": "调换数", "PreSwapCount": "开局调换数",
-    "HuSlot": "和牌槽", "LingYongSlot": "灵佣槽", "OfferingSlot": "祭品槽",
+    "HuSlot": "和牌槽", "LingYongSlot": "灵俑槽", "OfferingSlot": "祭品槽",
     "Relic": "遗物", "Curse": "诅咒", "WeakenEnemy": "削弱对手",
     "Weapon": "武器", "Flower": "花", "Lotus": "莲花", "Herb": "花草",
     "Medicine": "药品", "Runestone": "符石", "Token": "令牌",
@@ -48,9 +48,9 @@ TAG_ID_CN = {
     44: "奇数", 45: "偶数", 52: "打出", 53: "吃", 54: "碰", 57: "和牌",
     60: "血量", 61: "魂力", 62: "金币", 63: "底分", 64: "番数", 65: "倍率",
     71: "牌基础分", 72: "摸牌总量", 73: "摸牌数", 74: "调换数", 75: "开局调换数",
-    76: "和牌槽", 77: "灵佣槽", 78: "祭品槽",
+    76: "和牌槽", 77: "灵俑槽", 78: "祭品槽",
     100: "门前清", 551: "衍生",
-    1000: "灵佣", 1001: "BOSS灵佣", 2000: "遗物",
+    1000: "灵俑", 1001: "BOSS灵俑", 2000: "遗物",
     3000: "祭品", 4000: "宝牌",
     5000: "牌灵", 5200: "念灵",
     7000: "额外牌",
@@ -75,7 +75,7 @@ TAG_ID_CN = {
     51000: "正面", 55000: "负面", 56000: "诅咒", 57000: "毒",
     60000: "BOSS主动", 60001: "BOSS被动",
     60010: "仅技能", 60011: "仅主动技能", 60012: "仅被动技能",
-    60500: "仅灵佣", 69999: "通用",
+    60500: "仅灵俑", 69999: "通用",
 }
 
 

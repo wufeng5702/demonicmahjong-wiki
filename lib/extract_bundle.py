@@ -131,7 +131,7 @@ def extract_bundle(enum_values, inspector_names):
     # Import tag resolver and add fields
     from enums import _resolve_tag
 
-    # ---- 灵佣 (小丑牌) ----
+    # ---- 灵俑 (小丑牌) ----
     xc_enum = enum_values.get("XiaoChou", {})
     seen_xc = set()
     for pid, d in buckets.get("XiaoChouPaiPayload", []):

@@ -153,7 +153,7 @@ def extract_shared_assets(enum_values):
         raw = sf.objects[pid].get_raw_data()
         return rp.parse_payload(raw, cls)
 
-    # ---- sharedassets0: 灵佣 / 祭品 / 成就 ----
+    # ---- sharedassets0: 灵俑 / 祭品 / 成就 ----
     for pid in cls1.get("XiaoChouPaiPayload", []):
         try:
             d = parse_one(sf1, pid, "XiaoChouPaiPayload")
@@ -191,7 +191,7 @@ def extract_shared_assets(enum_values):
     n1 = {k: len(v) for k, v in out.items() if isinstance(v, list)}
     print(f"  shared0 parsed: {n1}")
 
-    # ---- sharedassets3: 角色 / 遗物 / RoleAvatar / 灵佣·祭品补充 ----
+    # ---- sharedassets3: 角色 / 遗物 / RoleAvatar / 灵俑·祭品补充 ----
     print(f"  loading {paths['characters'].name} ...")
     am4 = AssetsManager(path=str(GAME_DATA_DIR))
     sf4 = am4.load_file(str(paths["characters"]))

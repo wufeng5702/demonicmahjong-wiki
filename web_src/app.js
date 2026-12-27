@@ -11,7 +11,7 @@ const ICON_EXT = ".png";
 
 const TABS = [
   { key: "characters", label: "角色" },
-  { key: "lingyong", label: "灵佣" },
+  { key: "lingyong", label: "灵俑" },
   { key: "bosslingyong", label: "BOSS" },
   { key: "offerings", label: "祭品" },
   { key: "relics", label: "遗物" },
@@ -22,10 +22,10 @@ const TABS = [
 ];
 
 /* 虚拟分类: 从 lingyong 按 ID 区间拆分
-   - 玩家可获得的灵佣: id < 10000
-   - BOSS 专属灵佣: 10000 <= id < 20000
+   - 玩家可获得的灵俑: id < 10000
+   - BOSS 专属灵俑: 10000 <= id < 20000
    - BOSS 主动技能: 30000 <= id < 40000 (tag=BOSS主动)
-   - 20000+: 玩家操作角色的技能, 归入角色详情, 不在灵佣栏展示 */
+   - 20000+: 玩家操作角色的技能, 归入角色详情, 不在灵俑栏展示 */
 const RAR_ORDER = { 普通: 0, 稀有: 1, 史诗: 2, 传说: 3 };
 
 (async function loadData() {
@@ -84,11 +84,11 @@ function hasTagFilter(cat) {
 /* 遗物标签分组 (RelicDisplay.tags) */
 const RELIC_TAG_GROUPS = {
   类别: ["武器", "幡", "供台", "符石", "令牌", "宝鉴", "诅咒"],
-  槽位: ["灵佣槽", "祭品槽", "和牌槽"],
+  槽位: ["灵俑槽", "祭品槽", "和牌槽"],
   数值: ["底分", "番数", "牌基础分", "倍率", "削弱对手"],
   牌面: ["牌灵", "念灵", "宝牌"],
   牌库: ["额外牌", "摸牌数", "摸牌总量", "开局调换数"],
-  资源: ["血量", "魂力", "金币", "遗物", "祭品", "灵佣"],
+  资源: ["血量", "魂力", "金币", "遗物", "祭品", "灵俑"],
   机制: ["刷新", "移除", "变形", "和牌"],
 };
 const TAG_DEFAULT_OPEN = { relics: ["类别"], lingyong: ["机制", "数值"] };

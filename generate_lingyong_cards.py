@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-灵佣卡片详情图生成器
+灵俑卡片详情图生成器
 ====================
-从游戏资源和 data.json 中提取灵佣数据，生成类似游戏内的灵佣详情界面卡片图片。
+从游戏资源和 data.json 中提取灵俑数据，生成类似游戏内的灵俑详情界面卡片图片。
 输出到 lingyong_card_info/ 目录。
 
 使用方法:
-    python generate_lingyong_cards.py              # 生成全部灵佣卡片
+    python generate_lingyong_cards.py              # 生成全部灵俑卡片
     python generate_lingyong_cards.py --id 1 2 3   # 只生成指定ID的卡片
     python generate_lingyong_cards.py --test        # 测试模式，只生成前5张
 """
@@ -77,7 +77,7 @@ def find_font():
 
 
 def load_data():
-    """从 data.json 读取灵佣数据"""
+    """从 data.json 读取灵俑数据"""
     data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
     return data["data"]["lingyong"]
 
@@ -254,7 +254,7 @@ def draw_rounded_rect(draw, bbox, radius, fill=None, outline=None, width=1):
 
 
 def generate_card(entry, font_name, font_desc, bg_base, rarity_bgs, bg_name):
-    """生成单张灵佣卡片"""
+    """生成单张灵俑卡片"""
     card = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
 
     # 1. 底图 - 深蓝色波浪纹背景+金色边框
@@ -274,7 +274,7 @@ def generate_card(entry, font_name, font_desc, bg_base, rarity_bgs, bg_name):
 
     draw = ImageDraw.Draw(card)
 
-    # 3. 灵佣图标
+    # 3. 灵俑图标
     icon_path = ICONS_DIR / f"{entry['id']}.png"
     if icon_path.exists():
         icon = load_image(icon_path)
@@ -330,7 +330,7 @@ def generate_card(entry, font_name, font_desc, bg_base, rarity_bgs, bg_name):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="灵佣卡片详情图生成器")
+    parser = argparse.ArgumentParser(description="灵俑卡片详情图生成器")
     parser.add_argument("--id", nargs="+", type=int, help="只生成指定ID的卡片")
     parser.add_argument("--test", action="store_true", help="测试模式，只生成前5张")
     args = parser.parse_args()
@@ -346,9 +346,9 @@ def main():
     font_name = ImageFont.truetype(font_path, 56)
     font_desc = ImageFont.truetype(font_path, 36)
 
-    # 加载灵佣数据
+    # 加载灵俑数据
     entries = load_data()
-    print(f"加载灵佣数据: {len(entries)} 条")
+    print(f"加载灵俑数据: {len(entries)} 条")
 
     # 过滤
     if args.id:
