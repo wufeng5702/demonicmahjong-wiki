@@ -8,6 +8,7 @@ from PIL import Image
 SITE = Path(__file__).parent / "output" / "site"
 DEPLOY = Path(__file__).parent / "output" / "site_deploy"
 ICON_HEIGHT = 128  # 裁剪目标高度 (网页显示64px, 2x适配)
+FULL_ART_DIR = "character_full"  # 原尺寸输出, 不缩放 (角色大图)
 
 # 部署输出图片格式 (单一来源, check_site/tests 引用同一常量)
 IMG_FORMATS = {".webp": "WEBP", ".avif": "AVIF"}
@@ -28,13 +29,36 @@ def _pixels_differ(a, b):
         return True
 
 
+def _is_full_art(path):
+    """角色大图目录: 保持 PNG 原始尺寸, 只转格式不缩放。"""
+    return FULL_ART_DIR in Path(path).parts
+
+
+def _needs_reopt(src_png, opt):
+    """已存在产物是否过期 (全尺寸WebP尺寸与PNG不一致时需要重建)。"""
+    if not opt.exists():
+        return True
+    if not _is_full_art(src_png):
+        return False
+    try:
+        with Image.open(src_png) as src, Image.open(opt) as out:
+            return src.size != out.size
+    except Exception:
+        return True
+
+
 def _optimize_one(src_png):
     """将单张 PNG 裁剪为部署格式 (始终保留 png, 页面只引用 IMG_EXT)。"""
-    img = Image.open(src_png)
-    ratio = ICON_HEIGHT / img.height
-    new_w = max(1, int(img.width * ratio))
-    img = img.resize((new_w, ICON_HEIGHT), Image.LANCZOS)
-    img.save(src_png.with_suffix(IMG_EXT), IMG_FORMATS[IMG_EXT], quality=IMG_QUALITY)
+    with Image.open(src_png) as img:
+        if _is_full_art(src_png):
+            # 角色立绘大图: 尺寸与 PNG 一致, 只换 WebP 编码
+            img.save(src_png.with_suffix(IMG_EXT), IMG_FORMATS[IMG_EXT],
+                     quality=IMG_QUALITY)
+            return
+        ratio = ICON_HEIGHT / img.height
+        new_w = max(1, int(img.width * ratio))
+        img = img.resize((new_w, ICON_HEIGHT), Image.LANCZOS)
+        img.save(src_png.with_suffix(IMG_EXT), IMG_FORMATS[IMG_EXT], quality=IMG_QUALITY)
 
 
 def _sync_site(src, dst):
@@ -101,7 +125,7 @@ def sync_and_optimize(src_dir, dst_dir):
         if not first_run and dst_png.exists() and not _pixels_differ(src_img, dst_png):
             skipped += 1
             opt = dst_png.with_suffix(IMG_EXT)
-            if not opt.exists():
+            if _needs_reopt(src_img, opt):
                 _optimize_one(dst_png)
                 if opt.exists():
                     optimized += 1
