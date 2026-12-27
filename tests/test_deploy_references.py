@@ -140,6 +140,31 @@ class TestSyncAndOptimize(unittest.TestCase):
         self.assertTrue((self.dst / "character" / "1.png").exists())
         self.assertTrue((self.dst / "character" / f"1{IMG_EXT}").exists())
 
+    def test_character_full_keeps_original_size(self):
+        from PIL import Image
+        p = self.src / "character_full" / "1.png"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (1008, 1842), (255, 0, 0, 255)).save(p)
+        self._run()
+        out = self.dst / "character_full" / f"1{IMG_EXT}"
+        with Image.open(out) as im:
+            self.assertEqual(im.size, (1008, 1842))
+        # 其它目录仍按 128px 高缩放
+        with Image.open(self.dst / "character" / f"1{IMG_EXT}") as im:
+            self.assertEqual(im.height, deploy.ICON_HEIGHT)
+
+    def test_stale_small_webp_is_rebuilt(self):
+        from PIL import Image
+        p = self.src / "character_full" / "1.png"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (1008, 1842), (255, 0, 0, 255)).save(p)
+        out = self.dst / "character_full" / f"1{IMG_EXT}"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (70, 128), (0, 0, 0, 255)).save(out, deploy.IMG_FORMATS[IMG_EXT])
+        self._run()
+        with Image.open(out) as im:
+            self.assertEqual(im.size, (1008, 1842))
+
     def test_legacy_format_removed(self):
         self._run()
         for ext in deploy.LEGACY_EXTS:

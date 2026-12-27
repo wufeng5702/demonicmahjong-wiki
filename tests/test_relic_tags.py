@@ -22,7 +22,7 @@ class TestResolveTag(unittest.TestCase):
     def test_relic_tags_resolve_to_chinese(self):
         self.assertEqual(
             _resolve_tag([43101, 76, 77], ENUM_VALUES),
-            ["莲花", "和牌槽", "灵佣槽"],
+            ["莲花", "和牌槽", "灵俑槽"],
         )
 
     def test_runestone_and_token_are_distinct(self):
@@ -90,7 +90,7 @@ class TestRelicTagPatch(unittest.TestCase):
     def test_reported_fixes(self):
         self.assertEqual(FIX_RELIC_TAGS[137], ["牌灵"])
         self.assertEqual(FIX_RELIC_TAGS[145], ["番数", "念灵", "武器"])
-        self.assertEqual(FIX_RELIC_TAGS[10017], ["供台", "灵佣槽", "宝牌"])
+        self.assertEqual(FIX_RELIC_TAGS[10017], ["供台", "灵俑槽", "宝牌"])
 
 
 @unittest.skipUnless(DATA_JSON.exists(), "data.json 未构建")

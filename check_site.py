@@ -26,7 +26,7 @@ DEPLOY = BASE / "output" / "site_deploy"
 def _entries(data: dict) -> dict[str, list]:
     """按 app.js getEntries 的路由展开需要头像的分类。
 
-    - lingyong 数组按 ID 区间拆成 灵佣 / BOSS 两栏 (20000+ 角色技能不在栏目展示)
+    - lingyong 数组按 ID 区间拆成 灵俑 / BOSS 两栏 (20000+ 角色技能不在栏目展示)
     - offerings 只展示 0 < id < 20000 (20000+ 是角色技能祭品)
     - fanzhong 无头像, 不检查
     """

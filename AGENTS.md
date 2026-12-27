@@ -40,7 +40,7 @@ wiki\
 ├── check_site.py                # 站点完整性校验 ⭐（图标缺口/引用格式，失败即非零退出）
 ├── calibrate.py                 # rawparse 校准器
 ├── extract_enums.py             # 从 dump.cs 提取枚举 → assets/enums.json
-├── generate_lingyong_cards.py   # 灵佣卡片图生成（独立工具）
+├── generate_lingyong_cards.py   # 灵俑卡片图生成（独立工具）
 │
 ├── lib/                         # 可复用模块
 │   ├── rawparse.py              # MonoBehaviour 字节解析器
@@ -85,7 +85,7 @@ GAME_DIR=你的游戏目录
 # IL2CppDumper 输出的 dump.cs 路径（可选，用于枚举解析，详见 IL2CppDumper 章节）
 DUMP_CS=你的dump.cs路径
 
-# 中文字体路径（灵佣卡片生成用，可选）
+# 中文字体路径（灵俑卡片生成用，可选）
 FONT_PATHS=你的字体路径
 ```
 
@@ -107,14 +107,14 @@ uv run python build_web.py --web-only  # 仅同步前端（改 app.js/style.css 
 
 构建流程：
 1. 加载枚举（`assets/enums.json`，回退到 `dump.cs`）
-2. 提取主 bundle 数据（灵佣/祭品/遗物/番种/成就/事件等）
+2. 提取主 bundle 数据（灵俑/祭品/遗物/番种/成就/事件等）
 3. 提取 sharedassets（角色/本体数据）并合并
 4. I2 Localization 文本回填
-5. 提取图标（灵佣/祭品/遗物/角色/事件/Buff/成就）
+5. 提取图标（灵俑/祭品/遗物/角色/事件/Buff/成就）
 6. 写入 `web_src/data.json`，复制到 `output/site/`
 
 当前数据规模：
-- 灵佣 654（玩家可获 / BOSS / 角色技能，含 DLC 月圆之夜）
+- 灵俑 654（玩家可获 / BOSS / 角色技能，含 DLC 月圆之夜）
 - 祭品 203（栏内展示 79）
 - 遗物 191（本体 + DLC 23 + 神秘 24，DLC 列表已合并）
 - 角色 48、番种 138、牌灵 19、宝牌 16、成就 190、事件 45
@@ -164,7 +164,7 @@ uv run python check_site.py          # 校验 output/site（png 引用）
 uv run python check_site.py deploy   # 校验 output/site_deploy（webp 引用 + 孤儿/残留检查）
 ```
 
-build_web.py 与 deploy.py 结尾自动执行，图标缺口/引用残留会直接构建失败，不必肉眼找缺口。路由规则（灵佣 ID 区间、offerings 0<id<20000、src=="enum" 免图标等）镜像 app.js 的 getEntries，改动前端分类逻辑必须同步 `check_site._entries`。
+build_web.py 与 deploy.py 结尾自动执行，图标缺口/引用残留会直接构建失败，不必肉眼找缺口。路由规则（灵俑 ID 区间、offerings 0<id<20000、src=="enum" 免图标等）镜像 app.js 的 getEntries，改动前端分类逻辑必须同步 `check_site._entries`。
 
 ### tests/ — 单元测试
 
@@ -239,7 +239,7 @@ IL2CppDumper 用于从 IL2CPP 编译后的二进制中提取类结构信息。
 | 数据源 | 位置 | 说明 |
 |--------|------|------|
 | 主 bundle | `defaultlocalgroup_assets_all_*.bundle`（2.1GB） | DLC 数据，类型树完整 |
-| 本体 sharedassets | 按 AchievementPayload 数量自动定位（当前 sharedassets0） | 本体数据：灵佣/祭品/成就（类型树剥离，需 rawparse） |
+| 本体 sharedassets | 按 AchievementPayload 数量自动定位（当前 sharedassets0） | 本体数据：灵俑/祭品/成就（类型树剥离，需 rawparse） |
 | 角色 sharedassets | 按 CharacterPayload 数量自动定位（当前 sharedassets3） | 本体数据：角色/BOSS/遗物列表（类型树剥离） |
 | I2 语言表 | 自动扫描游戏数据目录的 `.assets`，选择最大的可解析主表 | 不依赖文件名或 path_id，不合并语言顺序可能不同的场景副本 |
 
@@ -247,18 +247,18 @@ IL2CppDumper 用于从 IL2CPP 编译后的二进制中提取类结构信息。
 
 | ID 范围 | 含义 | 展示位置 |
 |---------|------|----------|
-| 灵佣 <10000 | 玩家可获得灵佣 | 【灵佣】栏 |
-| 灵佣 10000-19999 | BOSS 专属灵佣 | 【BOSS灵佣】栏 |
-| 灵佣 ≥20000 | 玩家角色技能 | 角色卡详情 |
+| 灵俑 <10000 | 玩家可获得灵俑 | 【灵俑】栏 |
+| 灵俑 10000-19999 | BOSS 专属灵俑 | 【BOSS灵俑】栏 |
+| 灵俑 ≥20000 | 玩家角色技能 | 角色卡详情 |
 | 祭品 1-38 | 本体祭品 | 祭品栏 |
 | 祭品 10001+ | 奶茶 | 祭品栏 |
 | 祭品 20000+ | 角色主动技能 | 角色卡详情 |
 
 ### Tag 系统
 
-带 `tags` 字段、可按标签筛选的栏目：灵佣、BOSS灵佣、遗物（`web_src/app.js` 的 `TAG_TABS`）。
+带 `tags` 字段、可按标签筛选的栏目：灵俑、BOSS灵俑、遗物（`web_src/app.js` 的 `TAG_TABS`）。
 
-标签分组定义在 `web_src/app.js` 的 `TAG_GROUPS`（灵佣/BOSS）与 `RELIC_TAG_GROUPS`（遗物）中：
+标签分组定义在 `web_src/app.js` 的 `TAG_GROUPS`（灵俑/BOSS）与 `RELIC_TAG_GROUPS`（遗物）中：
 - 牌型：刻子/顺子/对子/杠子/和牌/门前清/吃/碰
 - 花色：万/筒/索/字/风/三元/数牌
 - 动物：鸟/狐/龙/牛/猫/狗/猴/马/蛇/兔/龟/鹤/猪/象/鼠/鱼
@@ -267,11 +267,11 @@ IL2CppDumper 用于从 IL2CPP 编译后的二进制中提取类结构信息。
 - 数值：成长/宝牌/毒/牌基础分/金币强化/祭品
 - 其他：由自动归类生成（未命中上述任何分组的标签，如“童话”等）
 - 遗物-类别：武器/幡/供台/符石/令牌/宝鉴/诅咒
-- 遗物-槽位：灵佣槽/祭品槽/和牌槽
+- 遗物-槽位：灵俑槽/祭品槽/和牌槽
 - 遗物-数值：底分/番数/牌基础分/倍率/削弱对手
 - 遗物-牌面：牌灵/念灵/宝牌
 - 遗物-牌库：额外牌/摸牌数/摸牌总量/开局调换数
-- 遗物-资源：血量/魂力/金币/遗物/祭品/灵佣
+- 遗物-资源：血量/魂力/金币/遗物/祭品/灵俑
 - 遗物-机制：刷新/移除/变形/和牌
 - 遗物-其他：自动归类未命中上述分组的标签（含地图节点/莲花/特殊事件/毒/蛋），不再单列“杂项”
 
@@ -324,7 +324,7 @@ IL2CppDumper 用于从 IL2CPP 编译后的二进制中提取类结构信息。
 
 图标提取拆为独立脚本 `build_icons.py`，每步（achievement/lingyong/character/relic/offering/baopai/pailing/composite 等）在独立子进程运行，避免主进程反复加载 2GB bundle 导致内存累积（MemoryError）。`build_web.py` 结尾通过 `subprocess.run(..., check=True)` 调用，任一步骤失败会导致构建非零退出。
 
-- 灵佣/祭品/遗物：通过 iconReference GUID 解析到具体资源；sub 为空时优先按 `catalog.bin` GUID 回退 sprite，再回退 `ID{id}{name}` 命名
+- 灵俑/祭品/遗物：通过 iconReference GUID 解析到具体资源；sub 为空时优先按 `catalog.bin` GUID 回退 sprite，再回退 `ID{id}{name}` 命名
 - 角色头像：从 RoleAvatar 的 headIcon PPtr 提取
 - 事件/Buff/成就：从 bundle 中按名称匹配 Sprite
 - 牌灵 3D 头像：从 bundle 模型光栅化，新增角色可写入 `FACE_ANCHOR` / `ROLL` 校准朝向（如恶念 10038）
@@ -353,7 +353,7 @@ IL2CppDumper 用于从 IL2CPP 编译后的二进制中提取类结构信息。
 
 1. 部分角色（牛头马面/黑白无常等 NPC）没有技能数据
 2. 神秘事件选项效果由 EventNode 子图 BFS 提取（按 GameEvent.node_refs + textContentTag 挂接）；纯叙事/离开类选项效果为空属正常
-3. 传说灵佣金色边框由 RarityEffect 动态渲染，静态合成需另做
+3. 传说灵俑金色边框由 RarityEffect 动态渲染，静态合成需另做
 
 ---
 
