@@ -707,7 +707,11 @@ function render() {
     text +=
       ' <span style="color:var(--gold);font-weight:600;">↕ 点击卡片可查看详情</span>';
   }
-  info.innerHTML = text;
+  const fullArtLink =
+    state.tab === "characters"
+      ? '<a class="full-art-link" href="icons/character_full/" target="_blank" rel="noopener">角色全身立绘 ↗</a>'
+      : "";
+  info.innerHTML = `<span>${text}</span>${fullArtLink}`;
   const wrap = document.getElementById("cards");
   wrap.classList.toggle("events-list", state.tab === "events"); // #42
   if (state.tab === "pabao" && !state.chip) {

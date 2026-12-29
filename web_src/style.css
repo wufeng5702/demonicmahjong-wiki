@@ -308,6 +308,23 @@ main {
   color: var(--dim);
   font-size: 12px;
   margin: 8px 2px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.full-art-link {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+.full-art-link:hover {
+  border-color: var(--accent);
+  background: var(--card);
 }
 
 .cards {
